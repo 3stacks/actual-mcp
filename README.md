@@ -30,7 +30,12 @@ cp .env.example .env
 Required settings:
 - `ACTUAL_SERVER_URL` - Your Actual Budget server URL
 - `ACTUAL_PASSWORD` - Your server password
-- `ACTUAL_SYNC_ID` - Your budget's sync ID (found in Actual settings)
+- `ACTUAL_SYNC_ID` - Your budget's sync ID
+
+**Finding your Sync ID:**
+1. Open Actual Budget
+2. Go to Settings → Show advanced settings
+3. Look for "Sync ID" - it's a UUID like `6e1dbd4a-88ae-4edf-bd8f-ab1c031057b2`
 
 Optional (for home equity tracking):
 - `HOME_PURCHASE_PRICE` - Original purchase price
