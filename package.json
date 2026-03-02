@@ -1,0 +1,22 @@
+{
+  "name": "actual-budget-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Actual Budget",
+  "type": "module",
+  "bin": {
+    "actual-budget-mcp": "./build/index.js"
+  },
+  "scripts": {
+    "build": "tsc && chmod 755 build/index.js",
+    "start": "node build/index.js"
+  },
+  "dependencies": {
+    "@actual-app/api": "^26.2.0",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
