@@ -72,6 +72,12 @@ interface Account {
   closed?: boolean;
 }
 
+interface Payee {
+  id: string;
+  name: string;
+  transfer_acct?: string;
+}
+
 interface Transaction {
   id: string;
   date: string;
@@ -330,10 +336,16 @@ server.registerTool(
 
       const transactions = await actualApi.getTransactions(account.id, startDate, endDate) as Transaction[];
       const categories = await actualApi.getCategories() as Category[];
+      const payees = await actualApi.getPayees() as Payee[];
 
       const catMap: Record<string, string> = {};
       for (const cat of categories) {
         catMap[cat.id] = cat.name;
+      }
+
+      const payeeMap: Record<string, string> = {};
+      for (const p of payees) {
+        payeeMap[p.id] = p.name;
       }
 
       const lines: string[] = [
@@ -347,7 +359,7 @@ server.registerTool(
         const category = tx.category ? catMap[tx.category] || "Unknown" : "Uncategorized";
         const amount = tx.amount || 0;
         total += amount;
-        const payeeName = tx.payee || tx.imported_payee || tx.notes || "";
+        const payeeName = (tx.payee ? payeeMap[tx.payee] : null) || tx.imported_payee || tx.notes || "";
         lines.push(
           `${tx.date} | ${formatCurrency(amount).padStart(10)} | ${category.padEnd(20)} | ${payeeName}`
         );
